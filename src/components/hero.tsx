@@ -1,174 +1,184 @@
 "use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
+import { HeroLiquidCursor } from "./hero-liquid-cursor";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowDown } from "lucide-react";
+import { useExperience } from "@/components/experience-settings";
 
-const NAME = "Muhammad Ibrahim";
-const ROLE = "Providing Real-World AI Solutions";
+const ROLES = ["DEVELOPER", "AI ENGINEER", "DESIGNER"];
 
 export function Hero() {
-  const rootRef = useRef<HTMLElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const maskRef = useRef<HTMLDivElement>(null);
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const wrap = e.currentTarget;
-    const rect = wrap.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const r = 46;
-
-    const mask = maskRef.current;
-    if (mask) {
-      const grad = `radial-gradient(circle ${r}px at ${x}px ${y}px, #000 30%, #000 55%, transparent 72%)`;
-      mask.style.maskImage = grad;
-      (
-        mask.style as CSSStyleDeclaration & { webkitMaskImage: string }
-      ).webkitMaskImage = grad;
-      mask.style.opacity = "1";
-    }
-    const ring = ringRef.current;
-    if (ring) {
-      ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-      ring.style.opacity = "1";
-    }
-  };
-
-  const handleLeave = () => {
-    if (maskRef.current) maskRef.current.style.opacity = "0";
-    if (ringRef.current) ringRef.current.style.opacity = "0";
-  };
+  const root = useRef<HTMLElement>(null);
+  const reveal = useRef<HTMLDivElement>(null);
+  const circle = useRef<SVGCircleElement>(null);
+  const face = useRef<SVGEllipseElement>(null);
+  const liquidId = useId().replaceAll(":", "");
+  const [typed, setTyped] = useState(ROLES[0]);
+  const [inView, setInView] = useState(true);
+  const { reduced } = useExperience();
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(
-        "[data-wordmark]",
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.1, ease: "power2.out" }
-      );
-      tl.fromTo(
-        "[data-photo]",
-        { y: reduced ? 0 : 140, opacity: 0 },
-        { y: 0, opacity: 1, duration: reduced ? 0.6 : 1.2, ease: reduced ? "power2.out" : "elastic.out(1, 0.7)" },
-        "-=0.5"
-      );
-      tl.fromTo(
-        "[data-scrollcue]",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.8 },
-        "-=0.4"
-      );
-
-      if (reduced) tl.progress(1);
-    }, rootRef);
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
+    );
+    if (root.current) observer.observe(root.current);
+    return () => observer.disconnect();
   }, []);
 
-  return (
-    <section
-      id="hero"
-      ref={rootRef}
-      className="relative flex h-dvh flex-col items-center justify-center overflow-hidden bg-bg"
-    >
-      {/* Wordmark sits behind the photo; the photo's black background is
-          removed via blend mode so the type shows through. */}
-      <h1
-        data-wordmark
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 z-0 select-none whitespace-nowrap text-center font-display font-bold leading-none text-white/[0.09]"
-        style={{ fontSize: "clamp(3.5rem, 13vw, 13rem)" }}
-      >
-        DEVELOPER
-      </h1>
+  useEffect(() => {
+    if (reduced || !inView) return;
+    let index = 0;
+    let length = ROLES[0].length;
+    let deleting = true;
+    let timeout: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      if (document.hidden) {
+        timeout = setTimeout(tick, 300);
+        return;
+      }
+      if (deleting) {
+        length--;
+        setTyped(ROLES[index].slice(0, Math.max(0, length)));
+        if (length <= 0) {
+          index = (index + 1) % ROLES.length;
+          deleting = false;
+          timeout = setTimeout(tick, 100);
+        } else timeout = setTimeout(tick, 24);
+      } else {
+        length++;
+        setTyped(ROLES[index].slice(0, length));
+        if (length >= ROLES[index].length) {
+          deleting = true;
+          timeout = setTimeout(tick, 1900);
+        } else timeout = setTimeout(tick, 47);
+      }
+    };
+    timeout = setTimeout(tick, 1900);
+    return () => clearTimeout(timeout);
+  }, [reduced, inView]);
 
+  const move = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduced || !reveal.current) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const imageHeight = Math.min(bounds.height, (bounds.width * 610) / 409);
+    const imageWidth = (imageHeight * 409) / 610;
+    const faceY = bounds.height - imageHeight + imageHeight * 0.35;
+    const onFace =
+      Math.pow((x - bounds.width / 2) / (imageWidth * 0.23), 2) +
+        Math.pow((y - faceY) / (imageHeight * 0.19), 2) <
+      1.5;
+    face.current?.setAttribute("cx", String(bounds.width / 2));
+    face.current?.setAttribute("cy", String(faceY));
+    face.current?.setAttribute("rx", String(imageWidth * 0.22));
+    face.current?.setAttribute("ry", String(imageHeight * 0.18));
+    circle.current?.setAttribute("cx", String(x));
+    circle.current?.setAttribute("cy", String(y));
+    circle.current?.setAttribute("r", String(Math.max(47, imageWidth * 0.21)));
+    reveal.current.style.opacity = onFace ? "1" : "0";
+  };
+
+  return (
+    <section id="hero" ref={root} className="hero-section">
+      <HeroLiquidCursor active={!reduced && inView} />
+      <h1 className="sr-only">
+        Muhammad Ibrahim — Developer, AI Engineer & Designer
+      </h1>
+      <div className="hero-heading" aria-hidden="true">
+        <span className="creative-word">CREATIVE</span>
+        <span className="role-word">
+          {reduced ? "DEVELOPER" : typed}
+          <span className="typewriter-caret" />
+        </span>
+      </div>
       <div
-        data-photo
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        className="relative z-10 h-[58vh] w-[min(78vw,380px)] will-change-transform"
+        className="portrait-stage"
+        onPointerMove={move}
+        onPointerDown={move}
+        onPointerLeave={() => {
+          if (reveal.current) reveal.current.style.opacity = "0";
+        }}
       >
         <Image
-          src="/images/profile.png"
-          alt="Portrait"
+          src="/images/portrait-enhanced.png"
+          alt="Muhammad Ibrahim"
           fill
           priority
-          sizes="(max-width: 768px) 78vw, 380px"
-          className="object-contain mix-blend-screen grayscale contrast-[1.05]"
+          sizes="(max-width: 700px) 100vw, 650px"
+          className="hero-portrait"
         />
-        <div
-          ref={maskRef}
-          aria-hidden
-          className="absolute inset-0 opacity-0 transition-opacity duration-300"
-        >
-          <Image
-            src="/images/profile.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 768px) 78vw, 380px"
-            className="object-contain mix-blend-screen contrast-[1.05]"
-          />
+        <div ref={reveal} className="portrait-reveal" aria-hidden="true">
+          <svg width="100%" height="100%" className="liquid-portrait">
+            <defs>
+              <filter
+                id={`${liquidId}-flow`}
+                x="-60%"
+                y="-60%"
+                width="220%"
+                height="220%"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".016"
+                  numOctaves="3"
+                  seed="4"
+                >
+                  {!reduced && inView && (
+                    <animate
+                      attributeName="baseFrequency"
+                      values=".016;.025;.016"
+                      dur="2.2s"
+                      repeatCount="indefinite"
+                    />
+                  )}
+                </feTurbulence>
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  scale="55"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+              <clipPath id={`${liquidId}-face`}>
+                <ellipse ref={face} cx="0" cy="0" rx="0" ry="0" />
+              </clipPath>
+              <mask id={`${liquidId}-mask`} maskUnits="userSpaceOnUse">
+                <circle
+                  ref={circle}
+                  cx="0"
+                  cy="0"
+                  r="80"
+                  fill="white"
+                  filter={`url(#${liquidId}-flow)`}
+                />
+              </mask>
+            </defs>
+            <image
+              href="/images/portrait-robot.png"
+              width="100%"
+              height="100%"
+              preserveAspectRatio="xMidYMax meet"
+              mask={`url(#${liquidId}-mask)`}
+              clipPath={`url(#${liquidId}-face)`}
+            />
+          </svg>
         </div>
-        <div
-          ref={ringRef}
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 h-24 w-24 rounded-full border border-white/40 opacity-0 shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-opacity duration-300 will-change-transform"
-        />
       </div>
-
-      <div
-        data-copy
-        className="absolute bottom-[16vh] z-10 flex flex-col items-center gap-2 text-center"
-      >
-        <p className="font-display text-xl font-semibold tracking-tight">
-          {NAME}
+      <div className="hero-intro">
+        <p>
+          Muhammad
+          <br />
+          Ibrahim<span className="accent">.</span>
         </p>
-        <p className="max-w-xs text-sm text-grey-2">{ROLE}</p>
       </div>
-
-      <div
-        data-scrollcue
-        className="absolute bottom-8 z-10 flex h-10 w-6 items-start justify-center rounded-full border border-white/25 p-1.5"
-      >
-        <span className="h-2 w-1 animate-bounce rounded-full bg-grey-2" />
-      </div>
+      <a href="#projects" className="hero-work-link">
+        <span className="round-icon">
+          <ArrowDown size={20} />
+        </span>
+        View work
+      </a>
     </section>
   );
 }
-
-function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-  const wrap = e.currentTarget;
-  const rect = wrap.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const r = 46;
-
-  const mask = maskRef.current;
-  if (mask) {
-    const grad = `radial-gradient(circle ${r}px at ${x}px ${y}px, #000 30%, #000 55%, transparent 72%)`;
-    mask.style.maskImage = grad;
-    (
-      mask.style as CSSStyleDeclaration & { webkitMaskImage: string }
-    ).webkitMaskImage = grad;
-    mask.style.opacity = "1";
-  }
-  const ring = ringRef.current;
-  if (ring) {
-    ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    ring.style.opacity = "1";
-  }
-}
-
-function handleLeave() {
-  if (maskRef.current) maskRef.current.style.opacity = "0";
-  if (ringRef.current) ringRef.current.style.opacity = "0";
-}
-
-const maskRef = { current: null as HTMLDivElement | null };
-const ringRef = { current: null as HTMLDivElement | null };
