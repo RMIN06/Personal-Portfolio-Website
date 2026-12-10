@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "e-dump",
+    "asset": "/projects/e-dump-cover.jpg",
+    "source": "https://unsplash.com/photos/3K6Qcxm6Jig",
+    "photographer": "Andy Wang",
+    "subject": "Library and shared study materials",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1669348849154-25e23e2ccf05?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "fast-lahore-3d-game",
+    "asset": "/projects/fast-lahore-3d-game-cover.jpg",
+    "source": "https://unsplash.com/photos/tYWDC6qZaNw",
+    "photographer": "Jiawei Gao",
+    "subject": "Campus architecture and exploration",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1771322159307-f4ecd79d8263?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "pocket-campus",
+    "asset": "/projects/pocket-campus-cover.jpg",
+    "source": "https://unsplash.com/photos/DQmsz4OZXqg",
+    "photographer": "Jakub Zerdzicki",
+    "subject": "Student budgets and personal finance",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1733727584002-e64f62fc1095?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "unilens",
+    "asset": "/projects/unilens-cover.jpg",
+    "source": "https://unsplash.com/photos/s2GGXQ4oF8Y",
+    "photographer": "Zoshua Colah",
+    "subject": "University discovery",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1741528804373-2bedeb308ce1?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "barq-ai-assistant",
+    "asset": "/projects/barq-ai-assistant-cover.jpg",
+    "source": "https://unsplash.com/photos/UrW0_hewv_Q",
+    "photographer": "Andrea De Santis",
+    "subject": "Robotics and AI assistance",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1652127691413-6cb8c0304aba?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "ai-clipping-tool-fast-whisper",
+    "asset": "/projects/ai-clipping-tool-fast-whisper-cover.jpg",
+    "source": "https://unsplash.com/photos/MEPpAPCXUL8",
+    "photographer": "Rohit Kumar",
+    "subject": "Video editing timeline",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1778052404716-b39eef1f17c6?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "sleek-solar-bot",
+    "asset": "/projects/sleek-solar-bot-cover.jpg",
+    "source": "https://unsplash.com/photos/U0ys6tX7UMU",
+    "photographer": "Michael Roberts",
+    "subject": "Solar power monitoring",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1711214622639-42bb82a167e8?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "rag-document",
+    "asset": "/projects/rag-document-cover.jpg",
+    "source": "https://unsplash.com/photos/snNHKZ-mGfE",
+    "photographer": "Wesley Tingey",
+    "subject": "Document retrieval and organisation",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "automated-transit-route-monitoring",
+    "asset": "/projects/automated-transit-route-monitoring-cover.jpg",
+    "source": "https://unsplash.com/photos/M5iGCNl92gM",
+    "photographer": "Ivy Barn",
+    "subject": "Metro transit and routes",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1507578125715-2c3ab41491a1?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "gmail-auto-categorizer",
+    "asset": "/projects/gmail-auto-categorizer-cover.jpg",
+    "source": "https://unsplash.com/photos/7Z4_ITHEUic",
+    "photographer": "Cht Gsml",
+    "subject": "Mail sorting and communication",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1762427354358-b3e63aa7b308?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "ai-notes-summarizer",
+    "asset": "/projects/ai-notes-summarizer-cover.jpg",
+    "source": "https://unsplash.com/photos/BojZnvNHZmg",
+    "photographer": "Osmany M Leyva Aldana",
+    "subject": "Written notes and summarisation",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1772340163724-86568d76e296?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "oop-project-rpg-game",
+    "asset": "/projects/oop-project-rpg-game-cover.jpg",
+    "source": "https://unsplash.com/photos/5N4OLt99xcQ",
+    "photographer": "Onur Binay",
+    "subject": "Interactive gaming",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1659700785595-cf5907e6146f?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  },
+  {
+    "slug": "ai-background-remover",
+    "asset": "/projects/ai-background-remover-cover.jpg",
+    "source": "https://unsplash.com/photos/KgeHN4nP1n4",
+    "photographer": "Hans",
+    "subject": "Photography and image tools",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1662556224725-48a9d346ffca?auto=format&fit=crop&w=1600&q=85&fm=jpg",
+    "usage": "Thematic editorial cover, not a project screenshot"
+  }
+]
