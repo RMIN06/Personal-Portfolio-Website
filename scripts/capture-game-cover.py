@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='chrome',headless=True,args=['--enable-webgl','--enable-unsafe-swiftshader'])
+ page=b.new_page(viewport={'width':1200,'height':960})
+ page.goto('http://127.0.0.1:5178',wait_until='networkidle')
+ page.get_by_role('button',name='New game',exact=True).click()
+ page.get_by_label('Roll number *',exact=True).fill('23L-1234')
+ print(page.locator('body').inner_text().encode('ascii','backslashreplace').decode()[:2200],flush=True)
+ page.locator('select').first.select_option(index=1)
+ page.get_by_role('button',name='Start',exact=True).click()
+ page.get_by_role('checkbox',name='Free camera (orbit)',exact=True).check(timeout=30000)
+ page.get_by_role('checkbox',name='Confidence colors',exact=True).uncheck()
+ page.get_by_role('checkbox',name='Labels',exact=True).uncheck()
+ page.wait_for_timeout(2500)
+ page.locator('canvas').screenshot(path='public/projects/fast-lahore-3d-game.png',style='.dev-overlay,.world-label,.hud,.overlay,header,footer {visibility:hidden !important}')
+ print('Captured current campus game',flush=True)
+ b.close()

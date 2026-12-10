@@ -1,0 +1,32 @@
+import os
+BASE=os.environ.get("PORTFOLIO_URL","http://localhost:3000")
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+out=Path('.playwright');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='chrome',headless=True,args=['--enable-webgl','--enable-unsafe-swiftshader'])
+ page=b.new_page(viewport={'width':1440,'height':820}); errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto(BASE,wait_until='domcontentloaded',timeout=120000)
+ expect(page.locator('.rubik-viewport canvas')).to_be_visible(timeout=45000)
+ page.screenshot(path=str(out/'objects-loader.png'))
+ expect(page.locator('.site-preloader')).to_have_count(0,timeout=60000)
+ page.wait_for_timeout(600)
+ page.screenshot(path=str(out/'objects-hero.png'))
+ print('Hero',page.locator('#hero').bounding_box(),page.locator('.hero-intro').bounding_box(),flush=True)
+ page.locator('#about').scroll_into_view_if_needed();page.wait_for_timeout(3000)
+ page.screenshot(path=str(out/'objects-badge.png'))
+ page.locator('#skills').scroll_into_view_if_needed();page.wait_for_timeout(4500)
+ page.screenshot(path=str(out/'objects-skills.png'))
+ page.locator('#connect').scroll_into_view_if_needed();page.wait_for_timeout(1000)
+ page.screenshot(path=str(out/'objects-footer.png'))
+ print('Desktop errors:',errors,flush=True)
+ mobile=b.new_page(viewport={'width':390,'height':667},is_mobile=True,has_touch=True)
+ mobile.on('pageerror',lambda e:errors.append(str(e)))
+ mobile.goto(BASE,wait_until='domcontentloaded')
+ expect(mobile.locator('.site-preloader')).to_have_count(0,timeout=60000)
+ mobile.screenshot(path=str(out/'objects-mobile-hero.png'))
+ mobile.locator('#skills').scroll_into_view_if_needed();mobile.wait_for_timeout(3500)
+ mobile.screenshot(path=str(out/'objects-mobile-skills.png'))
+ print('Mobile errors:',errors,flush=True)
+ b.close()
