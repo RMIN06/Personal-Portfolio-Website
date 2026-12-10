@@ -1,46 +1,61 @@
 "use client";
-
 import dynamic from "next/dynamic";
-import { TextOutline } from "@/components/text-outline";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ColorFlow } from "./color-flow";
+import { useExperience } from "@/components/experience-settings";
 
-const TechObject = dynamic(
-  () => import("@/components/tech-object").then((m) => m.TechObject),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-full w-full animate-pulse rounded-2xl bg-grey-1" />
-    ),
-  }
+const IdentityCard = dynamic(
+  () => import("./identity-card").then((module) => module.IdentityCard),
+  { ssr: false },
 );
+gsap.registerPlugin(ScrollTrigger);
+const statement =
+  "I connect the dots between human needs, thoughtful design, and intelligent technology. 6+ AI Products shipped.";
 
 export function About() {
+  const root = useRef<HTMLElement>(null);
+  const { reduced } = useExperience();
+  useEffect(() => {
+    if (reduced) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        ".reveal-word",
+        { opacity: 0.15 },
+        {
+          opacity: 1,
+          stagger: 0.1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".about-statement",
+            start: "top 82%",
+            end: "bottom 45%",
+            scrub: 0.5,
+          },
+        },
+      );
+    }, root);
+    return () => context.revert();
+  }, [reduced]);
   return (
     <section
-      className="relative min-h-screen flex flex-col md:grid md:grid-cols-2 md:min-h-screen bg-fg text-bg"
+      id="about"
+      ref={root}
+      className="about-section"
+      aria-label="About Muhammad Ibrahim"
     >
-      {/* Left: intro + scroll-responsive outline heading */}
-      <div className="flex flex-col justify-center px-6 py-16 md:px-16 md:py-0">
-        <p className="mb-4 text-xs tracking-[0.3em] text-black/50 uppercase">
-          About
-        </p>
-        <TextOutline className="font-display font-bold tracking-tight text-[clamp(2.5rem,8vw,5rem)] leading-[1.05]">
-          Dev who ships
-          <br />
-          with restraint.
-        </TextOutline>
-        <p className="mt-6 max-w-lg text-base leading-8 text-black/70 md:text-lg md:leading-9">
-          A short, scannable introduction goes here — what you do, what you
-          care about, and the kind of work you want to do next. Keep it
-          minimal. Let the whitespace do the talking.
-        </p>
+      <ColorFlow from="#171918" to="#e9eadf" />
+      <div className="identity-card-stage">
+        <IdentityCard />
       </div>
-
-      {/* Right: realistic 3D tech object */}
-      <div className="relative flex items-center justify-center overflow-hidden px-4 py-8 md:px-8 md:py-0">
-        <div className="h-full w-full max-w-[520px]">
-          <TechObject />
-        </div>
-      </div>
+      <h2 className="about-statement">
+        {statement.split(" ").map((word, index) => (
+          <span className="reveal-word" key={index}>
+            {word}{" "}
+          </span>
+        ))}
+      </h2>
     </section>
   );
 }
