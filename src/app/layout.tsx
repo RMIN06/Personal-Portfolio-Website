@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { Nav } from "@/components/nav";
-import { Cursor } from "@/components/cursor";
+import { ExperienceSettings } from "@/components/experience-settings";
+import { SiteEntrance } from "@/components/site-entrance";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,9 +16,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Developer Portfolio",
+  title: "Muhammad Ibrahim — Developer, AI Engineer & Designer",
   description:
-    "A developers portfolio — a single-page, scroll-driven experience.",
+    "Full-stack products, intelligent tools, and thoughtful digital experiences. Explore the work of Muhammad Ibrahim, a developer and AI engineer based in Pakistan.",
 };
 
 export default function RootLayout({
@@ -29,14 +29,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${spaceGrotesk.variable} antialiased dark`}
     >
       <body className="min-h-full bg-bg text-fg">
-        <SmoothScroll>
-          <Nav />
-          {children}
-          <Cursor />
-        </SmoothScroll>
+        <ExperienceSettings>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <SiteEntrance>
+            <Nav />
+            {children}
+          </SiteEntrance>
+        </ExperienceSettings>
       </body>
     </html>
   );
