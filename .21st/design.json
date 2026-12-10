@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "project": {
+    "name": "portfolio",
+    "productType": "Personal portfolio",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/app/globals.css"
+    ],
+    "components": [],
+    "assets": [
+      "public/images"
+    ],
+    "instructions": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "--bg": {
+        "value": "#171918",
+        "source": "src/app/globals.css"
+      },
+      "--fg": {
+        "value": "#f0f0e8",
+        "source": "src/app/globals.css"
+      },
+      "--accent": {
+        "value": "#d9ff85",
+        "source": "src/app/globals.css"
+      },
+      "--grey-1": {
+        "value": "#222522",
+        "source": "src/app/globals.css"
+      },
+      "--grey-2": {
+        "value": "#a7aaa0",
+        "source": "src/app/globals.css"
+      }
+    },
+    "typography": {
+      "--font-display": {
+        "value": "var(--font-space-grotesk), sans-serif",
+        "source": "src/app/globals.css"
+      },
+      "--font-sans": {
+        "value": "var(--font-inter), sans-serif",
+        "source": "src/app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {
+      "--ease-out-expo": {
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "source": "src/app/globals.css"
+      },
+      "--ease-in-out-quart": {
+        "value": "cubic-bezier(0.76, 0, 0.24, 1)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "Keep the portrait, work, and physical interactions; remove decorative captions, background grids, redundant descriptions, and section metadata.",
+    "Bright phosphor-green role titles use 47ms typing, 24ms deletion, and a 1.9-second fully-readable pause.",
+    "Header is absolute rather than sticky so it never obscures sections.",
+    "About contains only a rope-jointed draggable identity badge and a bold centered paragraph with scroll word reveal.",
+    "Projects respond to native horizontal scrolling, Shift+wheel, touch dragging, controls, and keyboard; vertical page scroll remains native.",
+    "Portrait enhancement and robot-face layer use built-in image_gen; original images remain unchanged.",
+    "Every resume download points to the updated public/Muhammad_Ibrahim_resume.pdf.",
+    "Use 100svh entrance geometry with vh-capped typography; hero identity and work action must remain fully visible at short viewport heights.",
+    "Animate only the separate curved colour surfaces between sections, preserving content visibility.",
+    "Retain physics canvases once loaded; keep the badge within an adaptive wide camera and physical boundaries.",
+    "Newton cradle impacts drive exactly four visible progress updates (25, 50, 75, 100 percent) after essential assets settle, followed by the sweeping entrance. Bound simulation steps so browser stalls cannot skip ticks.",
+    "About retains the centered word reveal and includes 6+ AI Products shipped.",
+    "All navigation, page content, and download labels are English; repair UTF-8 encoding corruption and audit home, every project page, and 404.",
+    "Latest direction: a visible Skills heading and a flat HTML/CSS orbit around Developer. Keep all 18 names static and readable, with no spheres, camera fly-ins, scene canvas, or fixed detail overlay. Selection updates an inline panel below the rings without scrolling or changing the orbit geometry.",
+    "Use individually positioned mobile labels so names never overlap the Developer core or each other at 320px and above. Keyboard and touch share the same inline details.",
+    "All 13 project covers use locally stored thematic Unsplash photography, with source, photographer, and license records in public/projects/image-credits.json. These are related editorial images, not product screenshots.",
+    "Keep the colored liquid layer behind the portrait. The robot reveal has both its liquid mask and a separate face clip, so background color never tints the human or robot face. Preserve all other sections and interactions.",
+    "Latest transition correction: use a compact S-shaped wave at each color boundary, not an opaque viewport overlay. Morph it over 85% of viewport scrolling with scrub:true so it stops and reverses exactly. Reduce the separator allowance to clamp(56px,8svh,88px) so the next content enters without an empty color screen and previous content stays readable."
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "CLAUDE.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-10T10:18:46.615Z"
+}

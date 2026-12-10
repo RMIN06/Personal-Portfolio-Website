@@ -1,0 +1,13 @@
+{
+  "mode": "Built-in image_gen, identity-preserving image edits with transparent backgrounds",
+  "human": {
+    "path": "public/images/portrait-enhanced.png",
+    "references": ["public/images/profile.png", "public/profile.png"],
+    "prompt": "Edit target: image 1, the transparent cutout portrait of Muhammad Ibrahim. Image 2 is a higher-resolution supporting reference of EXACTLY the same person and pose. Produce ONE carefully restored high-resolution portrait for a personal portfolio website, transparent background. Preserve his exact identity, facial geometry, expression, hair silhouette, beard, skin tone, black suit, black shirt, crossed arms, watch and original pose. Restore natural eye detail, beard and hair texture, realistic fabric, remove compression and pixelation without inventing a different face or adding excessive smoothing. Clean detailed edges, crisp realistic studio lighting. IMPORTANT ALIGNMENT: maintain the original full canvas proportions 409:610, the person framing and transparent margin above the head and either side exactly matching image 1. Head top about y=113/610, face center x=204/409 y=213/610, bottom suit at canvas bottom, no change in pose, no crop, no zoom, no text, no props, no backdrop. Output approx 1365x2040 or larger transparent PNG. This is a faithful portrait restoration, not a stylistic reimagining."
+  },
+  "robot": {
+    "path": "public/images/portrait-robot.png",
+    "references": ["public/images/portrait-enhanced.png"],
+    "prompt": "Precise image edit for a liquid hover reveal on a portfolio portrait. The input is the exact human portrait that will sit under this new layer. Keep EVERY pixel of the entire canvas, transparent background, head location/size/silhouette, hair, ears, neck, suit, shirt, crossed arms and watch unchanged. ONLY transform the inner facial skin and beard region, inside the face outline, into a photorealistic sophisticated android robotic face. Brushed titanium and dark gunmetal mechanical facial plates following this man's exact facial anatomy; delicate fine seams and visible micro mechanics around jaw and cheek, realistic deep graphite/steel finish and very subtle phosphor lime light in the eyes. The robot eyes, brows, nose, lips and chin must line up with their human counterparts exactly. Preserve original hair and facial silhouette so a cursor-sized reveal blends seamlessly from the human to the robot with no ghosting. Elegant premium realistic sci-fi android, not skull-like or frightening, no helmet, no armor around body, no text, no backdrop, no pose changes, no crop, no zoom. Same canvas dimensions, same transparency and same framing as input. Output a matching transparent PNG."
+  }
+}

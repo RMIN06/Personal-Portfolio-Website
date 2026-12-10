@@ -1,163 +1,82 @@
-# Personal Portfolio Website
+# Muhammad Ibrahim â€” Personal Portfolio
 
-A single-page, scroll-driven developer portfolio built to feel less like a "website" and more like a short interactive film. Every scroll transitions between full scenes rather than static sections, with a monochrome (black/white/greyscale) visual language where color only ever appears as a *reward* — on cursor hover, active states, and skill interactions.
+A responsive portfolio built around a bespoke **Digital Atelier** theme: graphite, warm ivory, phosphor green, oversized editorial typography, and interactive 3D objects.
 
-**Live demo:** [personal-portfolio-website-self-gamma.vercel.app](https://personal-portfolio-website-self-gamma.vercel.app)
-
----
-
-## Design Philosophy
-
-- **Restraint is the differentiator** — minimal text, maximum motion-with-purpose. Animation only exists if it communicates something (location, next action, context).
-- **Color as reward** — the site renders in greyscale by default; color is revealed only through interaction (cursor proximity, hover, focus).
-- **Cinematic transitions** — full-bleed scene changes instead of generic fade/slide-up card reveals.
-
----
-
-## Key Features
-
-- **Cursor "colorization"** — a lerped circular cursor-follower reveals color in grayscale content wherever it hovers, implemented via CSS `clip-path` masking (with an optional WebGL shader path for a softer falloff).
-- **3D hanging ID card** — a React Three Fiber scene renders a card suspended on a simulated lanyard with idle pendulum sway and mouse-parallax tilt, replacing a static headshot.
-- **"Black Wipe" transition** — a pinned GSAP ScrollTrigger timeline drives a full-viewport black panel with a clip-path mask reveal between the Hero and About sections.
-- **"Strip Cutter" interstitial** — scroll-velocity-linked marquee strips act as a full transitional section between About and Projects.
-- **Horizontal-scroll project gallery** — vertical page scroll is translated into horizontal project card movement, with animated glow-stroke hovers and shared-element (Framer Motion `layoutId`) transitions into dedicated project detail pages.
-- **Data-driven skills grid** — skill buttons crossfade from label to brand logo on hover, with a brand-colored glow, without any layout shift.
-- **Testimonials placeholder** — an intentional "coming soon" teaser styled consistently with the rest of the site.
-- **Connect/footer section** — animated social icons (WhatsApp, LinkedIn, GitHub, Instagram, Facebook) and a minimal contact form.
-- **Accessibility-first motion** — every custom transition respects `prefers-reduced-motion` with a simple-fade fallback, and all interactive elements have keyboard focus states.
-- **Static, versioned CV download** — served directly from `/public`, no backend required.
-
----
-
-## Tech Stack
-
-| Layer | Choice | Purpose |
-|---|---|---|
-| Framework | [Next.js](https://nextjs.org) (App Router) | Routing per project page, SSR/SSG, image optimization |
-| 3D | [Three.js](https://threejs.org) via [React Three Fiber](https://r3f.docs.pmnd.rs) + [drei](https://github.com/pmndrs/drei) | Declarative 3D composed with React state/scroll |
-| Scroll & Animation | [GSAP](https://gsap.com) (ScrollTrigger) + [Lenis](https://lenis.darkroom.engineering) | Scroll-linked animation timing and smooth-scroll normalization |
-| Micro-interactions | [Framer Motion](https://www.framer.com/motion) | Hover states, button morphs, route transitions |
-| Styling | [Tailwind CSS](https://tailwindcss.com) v4 + CSS variables | Utility styling with enforced monochrome design tokens |
-| Icons | [simple-icons](https://simpleicons.org) | Brand logos for the skills grid and social links |
-| Language | TypeScript | Type safety across the app |
-| Hosting | [Vercel](https://vercel.com) | Native Next.js support, edge caching for animation-heavy assets |
-
-**Runtime versions used in this project:** Next.js 16.3, React 19.2, Three.js 0.185, GSAP 3.15.
-
----
-
-## Repository Structure
-
-```
-.
-├── public/                    # Static assets (images, CV PDF, etc.)
-├── scripts/                   # Build/utility scripts
-├── src/                       # Application source (routes, components, 3D scenes)
-├── AGENTS.md                  # Notes/instructions for AI coding agents working in this repo
-├── CLAUDE.md                  # Claude-specific project instructions
-├── Portfolio_Website_PRD.md   # Full product requirements document
-├── eslint.config.mjs          # ESLint configuration
-├── next.config.ts             # Next.js configuration
-├── postcss.config.mjs         # PostCSS configuration (Tailwind)
-├── package.json                # Dependencies and scripts
-└── tsconfig.json              # TypeScript configuration
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (a version compatible with Next.js 16 and React 19)
-- npm, yarn, pnpm, or bun
-
-### Step 1 — Clone the repository
-
-```bash
-git clone https://github.com/RMIN06/Personal-Portfolio-Website.git
-cd Personal-Portfolio-Website
-```
-
-### Step 2 — Install dependencies
+## Run locally
 
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
-```
-
-### Step 3 — Run the development server
-
-```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-### Step 4 — Open the app
-
-Visit [http://localhost:3000](http://localhost:3000) in your browser. The page auto-updates as you edit files under `src/`.
-
-### Step 5 — Lint the project (optional, before committing)
+Open http://localhost:3000. Production checks:
 
 ```bash
 npm run lint
-```
-
-### Step 6 — Build for production
-
-```bash
+npx tsc --noEmit
 npm run build
 ```
 
-### Step 7 — Start the production server locally
+## Experience
+
+- Viewport-fitted portrait hero: the name and primary work action are visible on entrance, including short desktop windows and mobile landscape. No background grids or decorative captions. High-contrast role titles type in and out, with a 1.9-second reading pause.
+- AI-enhanced portrait and an aligned robot-face layer revealed through an animated liquid turbulence mask on pointer or touch.
+- Glass navigation stays at the top of the document and scrolls away, keeping section content unobstructed.
+- Full-width ivory About section with a smooth curved background transition that never clips content, a large centered word reveal, and a draggable identity badge suspended on Rapier rope and spherical joints.
+- Cylindrical project gallery driven by a native horizontal scroll rail. Trackpad horizontal scrolling, Shift+wheel, dragging, touch, arrow buttons, keyboard, and a grid alternative are supported. Vertical scrolling stays native.
+- Eighteen free-floating hardware models: processors, RAM modules, USB drives, optical lenses, cooling fans, and cables. These are actual multi-part Three.js meshes rather than flat images or labelled button faces. Grab, drag, throw, collide, or use keyboard impulses and reset. Skill names stay upright as crisp HTML labels. Mobile uses object-sized touch targets so empty areas still scroll.
+- Full-width lime footer and section backgrounds enter through continuous scroll-scrubbed SVG curves. Text and 3D scenes are never clipped by these transitions.
+- Initial loading uses a real 27-cubelet Rubikâ€™s cube. Six legal inverse layer turns restore the solved state, readiness reaches 100%, and a GSAP sheet transition reveals the site. Progress combines font/image/module readiness with the cube animation.
+- Eleven statically generated project case studies and updated rÃ©sumÃ© downloads.
+
+System reduced-motion settings and the FX toggle replace physics scenes with static content, stop the typewriter, and show projects as a grid. WebGL-free devices also receive static fallbacks. Physics scenes retain their bodies and canvases once loaded, while explicit visibility props pause offscreen rendering and simulation. This prevents the identity card from disappearing or resetting when scrolling away and back. The badge uses a wider adaptive camera, physical bounds, an anodized frame, clear cover, metal clip, screws, and a printed woven strap.
+
+## Content and assets
+
+Edit project content in `src/lib/projects.ts`. The original portraits are preserved. The hero uses `public/images/portrait-enhanced.png` and `public/images/portrait-robot.png`, produced with the built-in image-generation tool. Exact prompts and output paths are recorded in `.21st/portrait-assets.json`. These are AI-generated portrait restorations/edits, rather than recovered photographic detail.
+
+PocketCampus and UniLens covers are real screenshots of their public live sites, captured on 10 December 2026. PocketCampus requires authentication to open its dashboard, so its cover shows the public login experience. The other nine PNGs are original editorial covers, not product screenshots. Recreate missing editorial covers with:
 
 ```bash
-npm run start
+node scripts/make-project-covers.cjs
 ```
 
-### Step 8 — Deploy
+All rÃ©sumÃ© links download `public/Muhammad_Ibrahim_resume.pdf`, the updated file dated 10 December 2026, using the download filename `Muhammad_Ibrahim-resume.pdf`. The older `cv.pdf` is preserved. Contact information is in `src/components/connect.tsx`.
 
-The project is configured for deployment on [Vercel](https://vercel.com/new). Connect the repository to a Vercel project and pushes to `master` will trigger a build and deploy automatically. Any Next.js-compatible host can be used instead by running `npm run build` followed by `npm run start`.
+## Sources and skills
 
----
+- [Anthropic skills](https://github.com/anthropics/skills): frontend-design, theme-factory, webapp-testing installed in the local Codex skill directory.
+- [CloudAI-X Three.js skills](https://github.com/cloudai-x/threejs-skills): installed the ten missing skills; interaction, lighting, and materials were already available.
+- [Unlumen Pixel Liquid Background](https://ui.unlumen.com/components/pixel-liquid-bg): installed during the first redesign; removed from the hero in this refinement to simplify the presentation.
+- [Unlumen Motion Navigation Menu](https://ui.unlumen.com/components/motion-navigation-menu): installed with its Highlight primitive; controlled state adjusted for React 19.
+- [Unlumen Orbital Image Wheel](https://ui.unlumen.com/components/orbital-image-wheel): geometry approach adapted for the portfolioâ€™s linked cylindrical project gallery.
 
-## Build Phases (as designed in the PRD)
+Unlumen components remain subject to [their license](https://unlumen-ui-docs.vercel.app/docs/license); they are integrated into this finished website and are not a standalone component distribution.
 
-The site was planned to be built in the following incremental phases:
+Design choices live in `.21st/design.json`. The 21st inspiration search required authentication; its local review command was used for the implementation review.
 
-1. **Foundation** — Next.js scaffold, design tokens, typography, Lenis smooth scroll setup, static glass navigation shell.
-2. **Hero + cursor system** — photo entrance animation, large wordmark type, cursor colorization proof-of-concept on the hero photo.
-3. **Hero → About transition + About section** — black-wipe transition, 3D hanging card (starting as a static textured plane before adding sway physics), paragraph layout.
-4. **Strip-cutter transition** — the marquee interstitial between About and Projects.
-5. **Projects** — horizontal-scroll gallery, hover glow, project data model, dynamic `[slug]` routes, and shared-element transitions.
-6. **Skills grid** — data-driven logo/color hover system.
-7. **Testimonials placeholder + Connect/footer** — social buttons, email form, closing hero-style heading.
-8. **Polish pass** — reduced-motion fallbacks, mobile behavior for every custom interaction, performance audit, Lighthouse pass, CV download wiring, and deployment to Vercel.
+## Browser verification
 
-See [`Portfolio_Website_PRD.md`](./Portfolio_Website_PRD.md) for the complete specification, including section-by-section behavior, motion inventory, and non-functional requirements.
+With the local server running and Python Playwright plus Chrome installed:
 
----
+```bash
+python scripts/check-hardware.py
+python scripts/check-badge-bounds.py
+python scripts/preview-hardware.py
+```
 
-## Performance & Accessibility Targets
+The hardware checks cover preloader completion through 100%, six entrance viewport sizes, object drag/throw/collision, readable labels, badge persistence, continuously changing transition curves, real mobile touch dragging and page scrolling, and reduced-motion fallbacks. Set PORTFOLIO_URL to point the scripts at a different local port. Screenshots are saved under `.playwright/` (ignored by Git).
 
-- Lighthouse Performance score ≥ 85 on desktop despite the animation-heavy stack.
-- LCP < 3s on a throttled 4G profile.
-- The Three.js/R3F bundle is lazy-loaded only when the About section nears the viewport.
-- All custom transitions honor `prefers-reduced-motion` and fall back to simple fades.
-- Keyboard focus states are defined for the navigation, buttons, skills grid, and social icons.
+### Orbit and English text refinement
 
----
+The skills scene now uses a Developer core and 18 selectable orbiting skills, with camera fly-ins, descriptions, and previous/next controls. Reduced motion and unavailable WebGL retain selectable text skills. The entry uses four Newton cradle impacts at 25% increments, starting once fonts, portrait images, and scene modules have settled. The English text repair covers navigation, contact, and the 404 page.
 
-## License
+New covers are actual development screenshots: `e-dump.png` from the local E-DUMP subject screen, and `fast-lahore-3d-game.png` from the campus game. Both projects are explicitly described as in development. Their source repositories are linked on their case studies.
 
-No license has been specified for this repository. All rights are reserved by the author; the code may not be reused, copied, or redistributed without explicit permission.
+### Current cover and Skills direction
+
+Every project now uses a relevant, locally stored Unsplash photograph (`*-cover.jpg`), with provenance in `public/projects/image-credits.json`. These thematic covers replace the earlier screenshots and editorial PNGs in both the gallery and case studies. Skills now renders a static 2D HTML/CSS orbit with an explicit heading and inline descriptions. It needs no WebGL and keeps the map in place on selection. Colored cursor liquid renders beneath the portrait, while a separate face clip constrains the existing robot mask. Verify with `python scripts/check-simple-refresh.py` against the local production server.
+
+Section color transitions now fill the visible previous page with a viewport-sized semicircle over 25% of viewport scroll distance. Direct GSAP scrubbing preserves exact progress when scroll stops and reverses the same geometry on upward scroll. Check desktop, mobile, pause, reverse, route cleanup, and reduced motion with `python scripts/check-page-color-fill.py`.
+
+The current transition replaces that full-page fill with a compact S-shaped boundary wave. It progresses across 85% of a viewport of scrolling, preserves the previous content, and removes the empty color hold by reducing transition padding to 56-88px. Validate with `python scripts/check-section-wave.py`.
